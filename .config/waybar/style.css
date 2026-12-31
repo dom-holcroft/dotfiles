@@ -1,0 +1,304 @@
+
+/* Bg Shades */
+@define-color sumiInk0      #16161D;
+@define-color sumiInk1      #181820;
+@define-color sumiInk2      #1a1a22;
+@define-color sumiInk3      #1F1F28;
+@define-color sumiInk4      #2A2A37;
+@define-color sumiInk5      #363646;
+@define-color sumiInk6      #54546D; /* fg */
+
+/* Popup and Floats */
+@define-color waveBlue1     #223249;
+@define-color waveBlue2     #2D4F67;
+
+/* Diff and Git */
+@define-color winterGreen   #2B3328;
+@define-color winterYellow  #49443C;
+@define-color winterRed     #43242B;
+@define-color winterBlue    #252535;
+@define-color autumnGreen   #76946A;
+@define-color autumnRed     #C34043;
+@define-color autumnYellow  #DCA561;
+
+/* Diag */
+@define-color samuraiRed    #E82424;
+@define-color roninYellow   #FF9E3B;
+@define-color waveAqua1     #6A9589;
+@define-color dragonBlue    #658594;
+
+/* Fg and Comments */
+@define-color oldWhite      #C8C093;
+@define-color fujiWhite     #DCD7BA;
+@define-color fujiGray      #727169;
+
+/* Main Accents */
+@define-color oniViolet     #957FB8;
+@define-color oniViolet2    #b8b4d0;
+@define-color crystalBlue   #7E9CD8;
+@define-color springViolet1 #938AA9;
+@define-color springViolet2 #9CABCA;
+@define-color springBlue    #7FB4CA;
+@define-color lightBlue     #A3D4D5;
+@define-color waveAqua2     #7AA89F;
+@define-color springGreen   #98BB6C;
+@define-color boatYellow1   #938056;
+@define-color boatYellow2   #C0A36E;
+@define-color carpYellow    #E6C384;
+@define-color sakuraPink    #D27E99;
+@define-color waveRed       #E46876;
+@define-color peachRed      #FF5D62;
+@define-color surimiOrange  #FFA066;
+@define-color katanaGray    #717C7C;
+
+/* =========================================================
+ * WAYBAR THEME MAPPING
+ * ========================================================= */
+
+@define-color bar_bg_color @sumiInk1;
+@define-color bar_border_color @sumiInk6;
+
+/* Text Colors */
+@define-color text_main @fujiWhite;
+@define-color text_dim @fujiGray;
+
+@define-color status_ok    @springGreen;   /* diag.ok */
+@define-color status_warn  @roninYellow;   /* diag.warning */
+@define-color status_crit  @samuraiRed;    /* diag.error */
+@define-color status_info  @dragonBlue;    /* diag.info */
+@define-color status_hint  @waveAqua1;     /* diag.hint */
+
+/* ACTIVE WORKSPACE: Matches the glowing Train Windows (operator/regex) */
+@define-color accent_warm_glow @boatYellow2; 
+
+/* WINDOW TITLE: Matches the deep Blue Sky (functions) */
+@define-color accent_sky @crystalBlue; 
+
+/* SYSTEM STATS: Match the purple clouds and mist (statements/special) */
+@define-color accent_cloud @oniViolet;
+@define-color accent_mist @springViolet1;
+
+
+* {
+    font-family: "Blex Mono Nerd Font", "FontAwesome", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+window#waybar {
+    background-color: rgba(31, 31, 40, 0.70);
+    border-bottom: 3px solid rgba(84, 84, 109, 0.95);
+    color: @text_main;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+#workspaces {
+    background-color: transparent;
+    margin-right: 5px;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/*
+window#waybar.empty {
+    background-color: transparent;
+}
+window#waybar.solo {
+    background-color: #FFFFFF;
+}
+*/
+
+window#waybar.termite {
+    background-color: #3F3F3F;
+}
+
+window#waybar.chromium {
+    background-color: #000000;
+    border: none;
+}
+
+button {
+    /* Use box-shadow instead of border so the text isn't offset */
+    box-shadow: inset 0 -3px transparent;
+    /* Avoid rounded borders under each button name */
+    border: none;
+    border-radius: 0;
+    margin-right: 5px;
+}
+
+/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
+button:hover {
+    background: inherit;
+    box-shadow: inset 0 -3px @oldWhite;
+}
+
+/* you can set a style on hover for any module like this */
+#pulseaudio:hover {
+    background-color: #a37800;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    background-color: transparent;
+    color: @text_dim;
+    transition: all 0.3s ease;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: @text_main;
+}
+
+#workspaces button.focused {
+    color: @accent_warm_glow; /* Boat Yellow 2 */
+    box-shadow: inset 0 -2px @accent_warm_glow;
+    text-shadow: 0 0 8px rgba(192, 163, 110, 0.4); /* Soft light effect */
+}
+
+#workspaces button.urgent {
+    background-color: @status_crit;
+}
+
+/* THE SEPARATOR (The border between menu and window title) */
+#custom-separator {
+    color: @text_dim;
+    opacity: 0.5;
+    font-size: 16px;
+    margin: 0 10px;
+    padding-bottom: 3px;
+}
+
+#mode {
+    background-color: #64727D;
+    box-shadow: inset 0 -3px #ffffff;
+}
+
+
+/* Force the window title to have a hard right margin to avoid touching the notch */
+.modules-left {
+    /* Remove min-width/max-width to stop crashes */
+    background-color: transparent;
+    margin-right: 10px;
+}
+
+.modules-center {
+    /* Start with 300px and adjust.
+       - larger number = shifts title further LEFT (away from notch)
+       - smaller number = shifts title closer to notch */
+    margin-right: 220px; 
+    
+    /* Optional: margin-left to ensure it doesn't hit workspaces 
+       if you have a tiny screen, but usually not needed. */
+}
+
+#window {
+    /* Remove margins/alignments */
+    background-color: transparent;
+    color: @accent_sky;
+}
+
+#clock,
+#battery,
+#custom-sysinfo,
+#backlight,
+#network,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#tray,
+#idle_inhibitor,
+#power-profiles-daemon,
+#keyboard-state,
+#language,
+#mpd {
+    background-color: transparent;
+    color: @oldWhite; /* Softer, warmer white to reduce eye strain */
+    padding: 0 10px; 
+    margin: 6px 0; /* Keeps the borders from stretching the full height of the bar */
+    border-left: 2px solid @sumiInk4; /* Subtle dark divider line */
+    border-radius: 0;
+}
+
+/* Remove the divider from the very first module on the right to keep the edge clean */
+.modules-right > widget:first-child > * {
+    border-left: none;
+}
+
+/* =========================================================
+ * MODULE TEXT ACCENTS (Visual Grouping)
+ * ========================================================= */
+
+/* System Stats (Soft Aqua) */
+#custom-sysinfo, #disk, #temperature {
+    color: @waveAqua2;
+}
+
+/* Network & Connectivity (Soft Purple) */
+#network {
+    color: @springViolet1;
+}
+
+/* Media & Audio (Soft Pink) */
+#pulseaudio, #wireplumber, #mpd, #custom-media {
+    color: @sakuraPink;
+}
+
+/* Time & Power (Deep Blue) */
+#clock, #power-profiles-daemon {
+    color: @crystalBlue;
+}
+
+/* =========================================================
+ * MODULE ALERTS & STATES
+ * ========================================================= */
+
+/* Battery States */
+#battery { color: @status_ok; }
+#battery.warning { color: @status_warn; }
+#battery.charging, #battery.plugged { color: @springGreen; }
+#battery.critical:not(.charging) {
+    color: @status_crit;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        color: @status_crit;
+        opacity: 0.3;
+    }
+}
+
+/* Audio States */
+#pulseaudio.muted,
+#wireplumber.muted {
+    color: @text_dim; 
+}
+
+/* Network States */
+#network.disconnected { color: @status_crit; }
+
+/* Power Profiles */
+#power-profiles-daemon.performance { color: @status_warn; }
+#power-profiles-daemon.power-saver { color: @status_ok; }
+
+/* Temperature */
+#temperature.critical { color: @status_crit; }
+
+/* Tray & Misc */
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { color: @status_warn; }
+#keyboard-state > label.locked { color: @status_warn; }
+
+/* Privacy Indicators */
+#privacy { padding: 0; border: none; }
+#privacy-item { padding: 0 5px; background-color: transparent; }
+#privacy-item.screenshare { color: @status_warn; }
+#privacy-item.audio-in { color: @status_ok; }
+#privacy-item.audio-out { color: @accent_sky; }
